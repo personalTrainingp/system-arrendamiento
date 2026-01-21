@@ -1,0 +1,188 @@
+
+import React from 'react'
+import { Button, FormCheck } from 'react-bootstrap'
+import Select from 'react-select'
+import "dayjs/locale/es";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+import dayjs from 'dayjs';
+
+dayjs.extend(customParseFormat);
+dayjs.locale("es");
+
+export const InputText = ({label, onChange, value, nameInput, required=false, ...props}) => {
+  return (
+    <>
+      <label className='form-label' htmlFor={nameInput} >{label} {required && (<span className='text-danger'>*</span>)} </label>
+      <input
+          className='form-control'
+          value={value}
+          name={nameInput}
+          id={nameInput}
+          onChange={onChange}
+          required={required}
+          {
+              ...props
+          }
+      />
+    </>
+  )
+}
+
+export const InputFile = ({label, onChange,  nameInput, required=false, ...props}) => {
+  return (
+    <>
+      <label className='form-label' htmlFor={nameInput} >{label} {required && (<span className='text-danger'>*</span>)} </label>
+      <input
+          className='form-control'
+          name={nameInput}
+          id={nameInput}
+          onChange={onChange}
+          required={required}
+          type='file'
+          {
+              ...props
+          }
+      />
+    </>
+  )
+}
+
+export const InputDate = ({label, onChange, value, nameInput, required=false, type='date', ...props}) => {
+  const formattedValue = value
+    ? dayjs(value).format("dddd DD [de] MMMM [del] YYYY")
+    : "";
+
+  return (
+    <>
+      <label className="form-label" htmlFor={nameInput}>
+        {label} {required && <span className="text-danger">*</span>} {formattedValue}
+      </label>
+      
+      <input
+        className="form-control"
+        value={value}
+        name={nameInput}
+        id={nameInput}
+        onChange={onChange}
+        required={required}
+        type={type}
+        {...props}
+      />
+    </>
+  );
+}
+
+export const InputTextArea = ({label, onChange, value, nameInput, required=false, ...props}) => {
+  return (
+    <>
+      <label className='form-label' htmlFor={nameInput} >{label} {required && (<span className='text-danger'>*</span>)} </label>
+      <textarea
+          className='form-control'
+          value={value}
+          name={nameInput}
+          id={nameInput}
+          onChange={onChange}
+          required={required}
+          {
+              ...props
+          }
+      />
+    </>
+  )
+}
+
+export const InputNumber = ({label, onChange, value, nameInput, required=false, ...props}) => {
+  return (
+    <>
+      <label className='form-label' htmlFor={nameInput} >{label} {required && (<span className='text-danger'>*</span>)} </label>
+      <input
+          className='form-control'
+          value={value}
+          name={nameInput}
+          id={nameInput}
+          onChange={onChange}
+          required={required}
+          {
+              ...props
+          }
+      />
+    </>
+  )
+};
+
+export const InputSelect = ({label, value='', placeholder='', onChange, nameInput, required, options=[], ...props})=>{
+  const handleChange = (e)=>{
+    const target = {
+      name: nameInput,
+      value: e?.value,
+      optionSelect: options.find(m=>m.value===e?.value)
+    }
+    onChange?.({target})
+  }
+  return (
+    <>
+      <label className='form-label'>{label} {required && (<span className='text-danger'>*</span>)} </label>
+      <Select
+        className="react-select"
+        classNamePrefix="react-select"
+        options={options}
+        value={options.find((opt) => opt.value === value)}
+        onChange={(e)=>handleChange(e)}
+        name={nameInput}
+        required={required}
+        placeholder={placeholder}
+        {...props}
+      />
+    </>
+  )
+}
+
+export const InputSwitch = ({label, value=false, onChange, nameInput, required})=>{
+    const handleChange = () => {
+    // FormCheck usa checked, no value
+    const target = {
+      name: nameInput,
+      value: !value
+    };
+    onChange?.({target}); // te paso el boolean directo
+  };
+  return (
+    <>
+      <label className='form-label'>{label} {required && (<span className='text-danger'>*</span>)}</label>
+      <FormCheck
+        type='switch'
+        style={{fontSize: '20px'}}
+        checked={value}
+        onChange={handleChange}
+        required={required}
+      />
+    </>
+  )
+}
+
+export const InputButton = ({label, variant, className, onClick, ...props})=>{
+  return (
+    <>
+      <Button className={`${className}`} onClick={onClick} variant={variant} {...props}>{label}</Button>
+    </>
+  )
+}
+
+export const InputMoney = ({label, onChange, value, nameInput, required=false, ...props})=>{
+  return (
+    <>
+      <label className='form-label' htmlFor={nameInput} >{label} {required && (<span className='text-danger'>*</span>)} </label>
+      <input
+          className='form-control'
+          value={value}
+          name={nameInput}
+          id={nameInput}
+          onChange={onChange}
+          required={required}
+          {
+              ...props
+          }
+      />
+    </>
+  )
+}
