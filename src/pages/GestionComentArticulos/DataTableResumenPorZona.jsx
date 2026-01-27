@@ -53,25 +53,27 @@ export const DataTableResumenPorZona = () => {
     useEffect(() => {
         obtenerArticulosxEmpresa()
     }, [])
+    console.log({dw: agruparPorZona(dataView)});
+    
   return (
-    <div>
-        <Table striped className="table" responsive style={{width: '100%'}}>
+    <div className='' style={{width: '1300px'}}>
+        <Table striped className="table" responsive style={{width: '1300px'}}>
             <thead>
                 <tr>
-                    <th>ZONA</th>
-                    <th>CANTIDAD</th>
-                    <th>ACTIVOS TOTAL SOLES</th>
-                    <th>MANO OBRA SOLES</th>
-                    <th>INVERSION TOTAL SOLES</th>
+                    <th className='bg-black text-white '>ZONA</th>
+                    <th className='bg-black text-white '>CANTIDAD</th>
+                    <th className='bg-black text-white '>ACTIVOS TOTAL SOLES</th>
+                    <th className='bg-black text-white '>MANO OBRA SOLES</th>
+                    <th className='bg-black text-white '>INVERSION TOTAL SOLES</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
                 {
-                    agruparPorZona(dataView).map(zona=>{
+                    agruparPorZona(dataView).sort((a, b) => a?.orden_zona - b?.orden_zona).map(zona=>{
                         return (
                             <tr onClick={()=>onOpenModalDataArticulos(zona)}>
-                                <td>{zona.zona}</td>
+                                <td>{nombresCorrectos(zona.zona)}</td>
                                 <td>{zona.cantidadTotales}</td>
                                 <td><NumberFormatMoney amount={zona.costo_total_soles-zona.mano_obra_total_soles}/></td>
                                 <td><NumberFormatMoney amount={zona.mano_obra_total_soles}/></td>
@@ -81,6 +83,15 @@ export const DataTableResumenPorZona = () => {
                     })
                 }
             </tbody>
+            <tfoot >
+              <tr>
+                <td className='bg-black text-white fs-4'>TOTAL</td>
+                <td className='bg-black text-white fs-4'>{agruparPorZona(dataView).reduce((total, item)=>total + item.cantidadTotales,0)}</td>
+                <td className='bg-black text-white fs-4'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.costo_total_soles-item.mano_obra_total_soles),0)}/></td>
+                <td className='bg-black text-white fs-4'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.mano_obra_total_soles),0)}/></td>
+                <td className='bg-black text-white fs-4'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.costo_total_soles),0)}/></td>
+              </tr>
+            </tfoot>
         </Table>
         
       {/* Modal de Articulos */}
@@ -138,5 +149,22 @@ function agruparPorZona(data = []) {
     map[zona].mano_obra_total_soles += manoObra;
   });
 
-  return Object.values(map);
+  return Object.values(map).map(m=>{
+    return {
+      ...m,
+      orden_zona: m?.items[0]?.parametro_lugar_encuentro?.orden_param
+    }
+  });
+}
+
+function nombresCorrectos(nombreZona) {
+
+    switch (nombreZona) {
+      case 'AREA DE TERMAS':
+        return 'AREA DE TERMAS / LIMPIEZA'
+      case 'ESTACIONAMIENTO FRONTIS':
+        return 'ESTACIONAMIENTOS'
+      default:
+        return nombreZona;
+    }
 }
