@@ -60,11 +60,11 @@ export const DataTableResumenPorZona = () => {
         <Table striped className="table" responsive style={{width: '1300px'}}>
             <thead>
                 <tr>
-                    <th className='bg-black text-white '>ZONA</th>
-                    <th className='bg-black text-white '>CANTIDAD</th>
-                    <th className='bg-black text-white '>ACTIVOS TOTAL SOLES</th>
-                    <th className='bg-black text-white '>MANO OBRA SOLES</th>
-                    <th className='bg-black text-white '>INVERSION TOTAL SOLES</th>
+                    <th className='bg-circus text-black fw-bold '>ZONA</th>
+                    <th className='bg-circus text-black fw-bold '>CANTIDAD</th>
+                    <th className='bg-circus text-black fw-bold '>ACTIVOS TOTAL SOLES</th>
+                    <th className='bg-circus text-black fw-bold '>MANO OBRA SOLES</th>
+                    <th className='bg-circus text-black fw-bold '>INVERSION TOTAL SOLES</th>
                     <th></th>
                 </tr>
             </thead>
@@ -85,16 +85,14 @@ export const DataTableResumenPorZona = () => {
             </tbody>
             <tfoot >
               <tr>
-                <td className='bg-black text-white fs-4'>TOTAL</td>
-                <td className='bg-black text-white fs-4'>{agruparPorZona(dataView).reduce((total, item)=>total + item.cantidadTotales,0)}</td>
-                <td className='bg-black text-white fs-4'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.costo_total_soles-item.mano_obra_total_soles),0)}/></td>
-                <td className='bg-black text-white fs-4'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.mano_obra_total_soles),0)}/></td>
-                <td className='bg-black text-white fs-4'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.costo_total_soles),0)}/></td>
+                <td className='bg-circus text-black fs-4 fw-bold'>TOTAL</td>
+                <td className='bg-circus text-black fs-4 fw-bold'>{agruparPorZona(dataView).reduce((total, item)=>total + item.cantidadTotales,0)}</td>
+                <td className='bg-circus text-black fs-4 fw-bold'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.costo_total_soles-item.mano_obra_total_soles),0)}/></td>
+                <td className='bg-circus text-black fs-4 fw-bold'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.mano_obra_total_soles),0)}/></td>
+                <td className='bg-circus text-black fs-4 fw-bold'><NumberFormatMoney amount={agruparPorZona(dataView).reduce((total, item)=>total + (item.costo_total_soles),0)}/></td>
               </tr>
             </tfoot>
         </Table>
-        
-      {/* Modal de Articulos */}
       <ModalArticulos
         show={modalArticulos.isOpen}
         onHide={onCloseModalArticulos}
@@ -102,18 +100,15 @@ export const DataTableResumenPorZona = () => {
         id_zona={modalArticulos.id_lugar}
         onOpenComentario={onOpenComentario}
       />
-
-      {/* Modal de Comentario (afuera, independiente) */}
       <ModalComentarioxArticulo
         id_zona={modalArticulos.id_lugar}
         id={modalComentario.id}
         show={modalComentario.isOpen}
         onHide={() => {
           onCloseComentario();
-          onBackToArticulos(); // si no quieres volver, quita esta línea
+          onBackToArticulos();
         }}
       />
-        {/* <ModalArticulos onShowModalArticulos={()=>setdataItems({isOpen: true})} show={dataItems.isOpen} onHide={onCloseModalDataArticulos} data={dataItems.data}/> */}
     </div>
   )
 }

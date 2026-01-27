@@ -33,6 +33,12 @@
   }
 }
 
+.bg-circus{
+  background-color: #EEBE00 !important;
+}
+.bg-circus-pastel{
+  background-color: #ffeda5 !important;
+}
 .card {
   padding: 2em;
 }
